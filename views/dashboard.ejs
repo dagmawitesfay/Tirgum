@@ -26,22 +26,74 @@ const formatDate = (date) => new Date(date).toLocaleDateString("en-US", {
       <img src="/images/tirgum-logo.svg" alt="Tirgum" class="h-11 w-auto">
     </a>
         <nav class="flex items-center gap-5">
-            <div class="flex gap-2">
-                <button>EN</button>
-                <button>አማርኛ</button>
-                <button>ES</button>
-            </div>
+            
             <form action="/logout" method="POST" class="inline">
                 <button type="submit" class="font-medium hover:underline">Log out</button>
             </form>
-        </nav>
+        </nav> 
     </header>
 
     <main class="max-w-5xl mx-auto p-10">
-        <!-- Good Afternnon Section -->
+        <!-- No letter / Empty State -->
+        <% if (letters.length === 0) { %>
+        <h1 class="text-[22px] md:text-4xl leading-tight tracking-[-0.03em] text-[#0B4F4A] font-medium">Welcome</h1>
+
+        <section class="mt-8 border border-[#DCE5E3] rounded-3xl bg-white px-10 py-14">
+            <div class="flex flex-col items-center text-center">
+                <img src="/images/empty-letter.png" alt="empty state letter" class="w-[200px] h-auto">
+                <p class="mt-10 max-w-xs text-[#5f7370]">Upload your first letter and we'll explain it in your language.</p>
+                <a href="/upload-page" class="mt-5 inline-block px-6 py-3 rounded-full bg-[#F2A541] text-[#0B4F4A] font-medium">Upload your first letter</a>
+            </div>
+        </section>
+
+        <!-- How it works section -->
+        <section class="mt-10">
+            <h3 class="mb-3 text-xs tracking-widest uppercase text-[#0F766E]">How it works</h3>
+            <div class="flex gap-5">
+                <div class="flex-1 p-4 border border-[#DCE5E3] bg-white rounded-2xl">
+                    <div class="flex items-center gap-3">
+                        <div class="shrink-0 flex items-center justify-center bg-[#E6F2F0] rounded-full w-[48px] h-[48px]">
+                            <img src="/images/upload.png" alt="upload" class="w-[22px] h-[22px]">
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-[#0B4F4A]">Upload</h3>
+                            <p class="text-sm text-[#5f7370]">Take a photo or add a file</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-1 p-4 border border-[#DCE5E3] bg-white rounded-2xl">
+                    <div class="flex items-center gap-3">
+                        <div class="shrink-0 flex items-center justify-center bg-[#E6F2F0] rounded-full w-[48px] h-[48px]">
+                            <img src="/images/understand.png" alt="understand" class="w-[22px] h-[22px]">
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-[#0B4F4A]">Understand</h3>
+                            <p class="text-sm text-[#5f7370]">Read it in plain words, in your language</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-1 p-4 border border-[#DCE5E3] bg-white rounded-2xl">
+                    <div class="flex items-center gap-3">
+                        <div class="shrink-0 flex items-center justify-center bg-[#E6F2F0] rounded-full w-[48px] h-[48px]">
+                            <img src="/images/action.png" alt="take action" class="w-[22px] h-[22px]">
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-[#0B4F4A]">Take action</h3>
+                            <p class="text-sm text-[#5f7370]">Follow clear steps before the deadline</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <% } else { %>
+        <section class="mt-10">
+                <!-- Good Afternnon Section -->
         <section class="flex justify-between items-center">
             <div>
-                <h1 class="text-[28px] md:text-5xl leading-tight tracking-[-0.03em] text-[#0B4F4A] font-medium">Good Afternoon, <em class="font-['Instrument_Serif',Georgia,serif] italic font-normal"> Dagi</em></h1>
+                <h1 class="text-[28px] md:text-5xl leading-tight tracking-[-0.03em] text-[#0B4F4A] font-medium">Welcome Afternoon, <em class="font-['Instrument_Serif',Georgia,serif] italic font-normal"> Dagi</em></h1>
                 <span class="mt-3">You have <%= urgentCount %> urgent letter</span>
             </div>
 
@@ -50,9 +102,6 @@ const formatDate = (date) => new Date(date).toLocaleDateString("en-US", {
             </button>
             </a>
         </section>
-
-        <!-- COMING UP Section -->
-        <section class="mt-10">
             <h2 class="text-2xl mb-4">Coming up</h2>
             <div class="flex gap-6">
                 <!-- Iterate through each coming up documents and create a box -->
@@ -76,6 +125,7 @@ const formatDate = (date) => new Date(date).toLocaleDateString("en-US", {
                 <% }); %>
             </div>
         </section>
+
 
         <!-- My Letter Section -->
         <section class="mt-10">
@@ -110,6 +160,9 @@ const formatDate = (date) => new Date(date).toLocaleDateString("en-US", {
                 <% }); %>
             </div>
         </section>
+
+        <% } %>
+       
     </main>
 </body>
 </html>
