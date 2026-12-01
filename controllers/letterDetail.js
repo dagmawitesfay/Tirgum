@@ -11,7 +11,7 @@ module.exports = {
                 user_id: req.user._id
             })
 
-            // cTODO: create a error we couldnt find page
+            
             if (!letterDetail) return res.sendStatus(404) 
 
             res.render("detailPage.ejs", {detail:letterDetail})

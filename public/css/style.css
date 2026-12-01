@@ -530,6 +530,9 @@
   .bg-\[\#0B4F4A\] {
     background-color: #0B4F4A;
   }
+  .bg-\[\#B42318\] {
+    background-color: #B42318;
+  }
   .bg-\[\#E6F2EF\] {
     background-color: #E6F2EF;
   }
@@ -703,6 +706,9 @@
   }
   .text-\[15px\] {
     font-size: 15px;
+  }
+  .text-\[22px\] {
+    font-size: 22px;
   }
   .text-\[28px\] {
     font-size: 28px;

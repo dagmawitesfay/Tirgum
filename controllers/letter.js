@@ -60,7 +60,7 @@ module.exports = {
 
        return res.redirect(`/letters/${letter.id}`);
     } catch (err) {
-      // 8. Log the real error, send a safe one
+   
       console.error("Upload failed:", err);
       if (err.message === "timeout") return res.status(504).json({ error: "timeout" });
       return res.status(500).render(
@@ -68,6 +68,16 @@ module.exports = {
           error: "Something went wrong while reading your letter. Please try again.",
 
         });
+    }
+  },
+
+    deleteLetter: async (req, res) => {
+    try {
+      // Find letter by id and Delete it
+      await Letter.findOneAndDelete({ _id: req.params.id , user_id : req.user._id });
+      res.redirect("/dashboard");
+    } catch (err) {
+       res.status(500).send('Error deleting item');
     }
   },
 };

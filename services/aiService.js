@@ -5,7 +5,6 @@ const ai = new GoogleGenAI({
 });
 
 
-// Define the Same Schema Letter Model expects
 const letterSchema = {
 
       type: "OBJECT",
@@ -54,8 +53,6 @@ const letterSchema = {
     }
 
 
-
-// detailed prompt matching schema 
 function buildPrompt(lang,todaysDate){
  const languages = { en: "English", am: "Amharic", es: "Spanish" };
  return `
@@ -106,7 +103,6 @@ Rules:
 `
 }
 
-// turn a file and langugae to structured Schema that resembles our Letter Model
 async function analyzeLetter(file,lang){
 
    // call gemini with model and contents  

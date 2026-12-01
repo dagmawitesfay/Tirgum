@@ -3,6 +3,7 @@ require("dotenv").config({ path: "./config/.env" });
 const app = express();
 const passport = require("passport");
 const session = require("express-session");
+const methodOverride = require("method-override");
 
 const {MongoStore} = require("connect-mongo")
 const flash = require("express-flash");
@@ -24,8 +25,8 @@ app.use(express.static("public"));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-//Logging
-// app.use(logger("dev"));
+//Use forms for put / delete
+app.use(methodOverride("_method"));
 
 // Setup Sessions - stored in MongoDB
 app.use(

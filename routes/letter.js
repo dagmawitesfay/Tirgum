@@ -8,7 +8,7 @@ const router = express.Router();
 router.get("/dashboard", ensureAuth, letterController.dashboard);
 router.get("/letters/new", ensureAuth, (req, res) => res.render("uploadLetter"));
 router.get("/letters/:id" , ensureAuth, detailController.getLetterDetail)
-
+router.delete("/letters/:id", letterController.deleteLetter);
 
 const handleUpload = (req, res, next) => {
   upload.single("document")(req, res, (err) => {
