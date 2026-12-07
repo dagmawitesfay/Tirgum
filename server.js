@@ -10,6 +10,7 @@ const flash = require("express-flash");
 const connectDB = require("./config/database")
 const mainRoutes = require("./routes/main");
 const letterRoutes = require("./routes/letter");
+const helpRoutes = require("./routes/help");
 // Passport config (the login strategy)
 require("./config/passport")(passport);
 
@@ -47,6 +48,8 @@ app.use(flash());
 
 app.use("/", mainRoutes);
 app.use("/", letterRoutes);
+app.use("/", helpRoutes);
+
 
 //Server Running
 app.listen(process.env.PORT, () => {

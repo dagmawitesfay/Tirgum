@@ -35,20 +35,16 @@ module.exports = {
 
   uploadLetter: async (req, res) => {
     try {
-      //  Check there is a file
+      
       if (!req.file) return res.status(400).json({ error: "no-file" });
-
       //  Read and check the language
       const lang = ["en", "am", "es"].includes(req.body.lang) ? req.body.lang : "en";
-
       //  Send the file to gemini
       const data = await analyzeLetter(req.file, lang)
-
-      // Check if it's a real letter
+      // Check for lettter
       if (!data.readable || !data.summary || !data.steps?.length) {
         return res.status(422).json({ error: "unreadable" });
       }
-
       // Shape the result to match the Letter model and save it
       const letter = await Letter.create({
         ...data,

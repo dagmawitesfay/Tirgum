@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tirgum · Official letters explained in your language</title>
+  <link rel="icon" href="/images/tirgum-icon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@400;500&display=swap" rel="stylesheet">
+
+
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="bg-[#F2F8F7] text-[#0B4F4A] font-['Inter_Tight','Noto_Sans_Ethiopic',sans-serif]">
+      <header class="flex items-center justify-around gap-5 p-2.5 bg-white border-b border-[#e6e6e6]">
+    <a href="">
+      <img src="/images/tirgum-logo.svg" alt="Tirgum" class="h-11 w-auto">
+    </a>
+          <nav class="flex items-center gap-5 list-none">  
+            <li><a href="/dashboard" class="p-2.5 rounded-[5px] no-underline hover:bg-[#E6F2F0]">Letters</a></li>
+            <form action="/logout" method="POST" class="inline">
+                <button type="submit" class="font-medium hover:underline">Log out</button>
+            </form>
+        </nav>
+    </header>
+
+       
+    <main class="max-w-5xl mx-auto px-6 pb-16">
+       <a class="inline-flex items-center gap-2 mt-6 text-sm text-[#0B4F4A] font-bold" href="/helporganization">
+        <span aria-hidden="true">&larr;</span> Back to local Organizations 
+      </a>
+
+        
+            <!-- Organization Overview -->
+            <section class="mt-5 bg-white border border-[#DCE5E3] rounded-3xl p-8">
+                 <span class="block text-xs tracking-[0.15em] uppercase text-[#0B6B63]"><%= detail.category %></span>
+              
+                 <h1 class="mt-2 text-[28px] md:text-5xl leading-tight tracking-[-0.03em] text-[#0B4F4A] font-medium"><%= detail.organizationName %></h1>
+                 <p class="mt-3 text-[#24403D]"><%= detail.organizationSummary %></p>
+                 <span class="inline-block mt-4 px-3 py-1 rounded-full bg-[#E7F5EC] text-sm font-medium text-[#166534]"><%= detail.serviceFee %></span>
+            </section>
+
+            <!-- Call now, Get Direction and Visit site container -->
+             <section class="flex flex-wrap items-center gap-3 mt-5">
+              <!-- If phone number exits  -->
+              <% if (detail.phone) { %>
+                <a href="tel:<%= detail.phone.replace(/[^+\d]/g, '') %>" class="inline-block px-6 py-3 rounded-full bg-[#0B4F4A] text-white font-medium">Call now</a>
+                <% } %>
+                <a href="https://www.google.com/maps/search/?api=1&query=<%= encodeURIComponent(detail.location) %>" target="_blank" class="inline-block px-6 py-3 rounded-full border border-[#2F7A6F] bg-white text-[#2F7A6F] font-medium">Get directions</a>
+                <a href="<%= detail.website %>" target="_blank" class="inline-block px-6 py-3 text-[#2F7A6F] font-medium">Visit website</a>
+             </section>
+
+           <section class="mt-8 grid gap-5 grid-cols-1 md:grid-cols-2 items-stretch">
+             <!-- SERVICE SECTION -->
+           <div class="bg-white border border-[#DCE5E3] rounded-3xl p-8">
+            <h2 class="text-[22px] md:text-3xl leading-tight tracking-[-0.03em] text-[#0B4F4A] font-medium">What they help with</h2>
+              <ul class="mt-5 m-0 flex flex-col gap-4 list-disc pl-5 marker:text-[#2F7A6F] leading-relaxed">
+                <% detail.service.forEach((serv) => { %>
+                  <li class="text-[#24403D]"><%= serv %></li>
+                <% }); %>
+              </ul>
+            </div>
+            
+                 <div class="bg-white border border-[#DCE5E3] rounded-3xl p-6">
+             <span class="block text-xs tracking-[0.15em] uppercase text-[#0B6B63]">Languages Spoken </span>
+                  
+             <div class="flex flex-wrap items-center gap-3 mt-3">
+                  <% detail.languageOffered.forEach((lang) => { %>
+                      <span class="inline-block px-4 py-2 rounded-full bg-[#E6F2F0] text-[#0B4F4A] font-medium"><%= lang %></span>
+                  <% }); %>
+             </div>
+
+                  <!-- Location, phone and website -->
+                  <div class="mt-6 flex flex-col gap-5">
+                    <div class="flex items-start gap-3 text-[#24403D]">
+                      <span>📍</span>
+                      <span class="leading-relaxed"><%= detail.location %></span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                      <span>📞</span>
+                      <a href="tel:<%= detail.phone.replace(/[^+\d]/g, '') %>" class="text-[#2F7A6F] font-medium"><%= detail.phone %></a>
+                    </div>
+                    <div class="flex items-start gap-3">
+                      <span>🌐</span>
+                      <a href="<%= detail.website %>" target="_blank" class="text-[#2F7A6F] font-medium break-all"><%= detail.website.replace(/^https?:\/\//, '') %></a>
+                    </div>
+                  </div>
+
+                  <!-- Hours -->
+                  <div class="mt-6 pt-6 border-t border-[#e6eceb]">
+                    <span class="block text-xs tracking-[0.15em] uppercase text-[#0B6B63]">Hours</span>
+
+                    <% detail.workingHours.forEach((hours) => { %>
+                      <div class="flex justify-between gap-4 py-3 border-b border-[#e6eceb] last:border-b-0">
+                        <span class="text-[#24403D]"><%= hours.workingDay %></span>
+                        <span class="font-bold text-[#0B4F4A] text-right"><%= hours.time %></span>
+                      </div>
+                    <% }) %>
+                  </div>
+        
+             </div>
+            <!-- Population served  -->
+            <div class="bg-white border border-[#DCE5E3] rounded-3xl p-8">
+              <h2 class="text-[22px] md:text-3xl leading-tight tracking-[-0.03em] text-[#0B4F4A] font-medium">Who can use it </h2>
+                <p class="mt-5 leading-relaxed text-[#24403D]"><%= detail.populationServed %></p>
+            </div>
+
+            <!-- What to bring container -->
+             <div class="bg-white border border-[#DCE5E3] rounded-3xl p-8">
+              <h2 class="text-[22px] md:text-3xl leading-tight tracking-[-0.03em] text-[#0B4F4A] font-medium">What to bring </h2>
+
+              <div class="mt-5 flex flex-col gap-4">
+                  <% detail.whatToBring.forEach((item,index) => { %>
+                    <div class="flex items-start gap-3">
+                      <input class="peer mt-1 size-5 shrink-0 accent-[#2F7A6F]" type="checkbox" >
+                      <label for="item-<%= index %>" class="leading-relaxed text-[#24403D] peer-checked:line-through peer-checked:text-gray-400"><%= item %></label>
+                    </div>
+                  <% }); %>
+              </div>
+             </div>
+             </section>
+
+    </main>
+
+</body>
+</html>

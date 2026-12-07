@@ -1,7 +1,7 @@
 
 const { GoogleGenAI } = require("@google/genai")
 const ai = new GoogleGenAI({
-  httpOptions:{timeout:60000} // server doesnt have to wait for long time
+  httpOptions:{timeout:60000} // stop waiting for gemini after 60sec and display/ throw error 
 });
 
 
