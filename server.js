@@ -11,6 +11,8 @@ const connectDB = require("./config/database")
 const mainRoutes = require("./routes/main");
 const letterRoutes = require("./routes/letter");
 const helpRoutes = require("./routes/help");
+const sampleRoutes = require("./routes/sample");
+
 // Passport config (the login strategy)
 require("./config/passport")(passport);
 
@@ -49,7 +51,7 @@ app.use(flash());
 app.use("/", mainRoutes);
 app.use("/", letterRoutes);
 app.use("/", helpRoutes);
-
+app.use("/", sampleRoutes)
 
 //Server Running
 app.listen(process.env.PORT, () => {

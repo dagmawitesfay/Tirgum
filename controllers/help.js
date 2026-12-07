@@ -17,7 +17,7 @@ module.exports = {
           try{
               if (!mongoose.isValidObjectId(req.params.id)) return res.sendStatus(404)
 
-              // Help organizations are shared, so there is no user_id to filter by
+             
               const helpDetail = await Help.findById(req.params.id).lean()
 
               if (!helpDetail) return res.sendStatus(404)

@@ -309,6 +309,9 @@
   .h-1\.5 {
     height: calc(var(--spacing) * 1.5);
   }
+  .h-2 {
+    height: calc(var(--spacing) * 2);
+  }
   .h-2\.5 {
     height: calc(var(--spacing) * 2.5);
   }
@@ -416,6 +419,9 @@
   }
   .cursor-pointer {
     cursor: pointer;
+  }
+  .list-decimal {
+    list-style-type: decimal;
   }
   .list-disc {
     list-style-type: disc;
@@ -725,6 +731,9 @@
   .pl-5 {
     padding-left: calc(var(--spacing) * 5);
   }
+  .pl-6 {
+    padding-left: calc(var(--spacing) * 6);
+  }
   .text-center {
     text-align: center;
   }
@@ -959,6 +968,18 @@
   }
   .marker\:text-\[\#2F7A6F\]::-webkit-details-marker {
     color: #2F7A6F;
+  }
+  .marker\:text-\[\#5A716E\] ::marker {
+    color: #5A716E;
+  }
+  .marker\:text-\[\#5A716E\]::marker {
+    color: #5A716E;
+  }
+  .marker\:text-\[\#5A716E\] ::-webkit-details-marker {
+    color: #5A716E;
+  }
+  .marker\:text-\[\#5A716E\]::-webkit-details-marker {
+    color: #5A716E;
   }
   .last\:border-b-0:last-child {
     border-bottom-style: var(--tw-border-style);
