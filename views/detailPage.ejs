@@ -27,7 +27,7 @@ const formatDate = (date) => new Date(date).toLocaleDateString("en-US", {
     Math.ceil((new Date(date) - new Date()) / (1000 * 60 * 60 * 24));
 %>
 <body class="bg-[#F2F8F7] text-[#0B4F4A] font-['Inter_Tight','Noto_Sans_Ethiopic',sans-serif]">
-      <header class="flex items-center justify-around gap-5 p-2.5 bg-white border-b border-[#e6e6e6]">
+      <header class="flex items-center justify-between md:justify-around gap-3 md:gap-5 px-4 py-2.5 md:p-2.5 bg-white border-b border-[#e6e6e6]">
     <a href="">
       <img src="/images/tirgum-logo.svg" alt="Tirgum" class="h-11 w-auto">
     </a>
@@ -100,7 +100,7 @@ const formatDate = (date) => new Date(date).toLocaleDateString("en-US", {
       <!-- What to do next section -->
        <% const doneCount = detail.steps.filter((s) => s.done).length %>
        <section id="steps" class="mt-5 bg-white border border-[#DCE5E3] rounded-3xl p-8">
-        <div class="flex justify-between">
+        <div class="flex justify-between gap-4">
           <h2>What to do next</h2>
           <p><span id="done-count"><%= doneCount %></span> of <%= detail.steps.length %> done</p>
         </div>

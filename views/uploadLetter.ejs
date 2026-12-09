@@ -16,7 +16,7 @@
 
 
 <body class="bg-[#F2F8F7] text-[#0B4F4A] font-['Inter_Tight','Noto_Sans_Ethiopic',sans-serif]">
-      <header class="flex items-center justify-around gap-5 p-2.5 bg-white border-b border-[#e6e6e6]">
+      <header class="flex items-center justify-between md:justify-around gap-3 md:gap-5 px-4 py-2.5 md:p-2.5 bg-white border-b border-[#e6e6e6]">
     <a href="/">
       <img src="/images/tirgum-logo.svg" alt="Tirgum" class="h-11 w-auto">
     </a>
@@ -106,9 +106,9 @@
       <%- include("partials/processing") %> 
 
       <% if (locals.error) { %>
-          <div class="mt-10 flex flex-col items-center text-center border border-[#DCE5E3] rounded-3xl bg-white px-10 py-14">
+          <div class="mt-10 flex flex-col items-center text-center border border-[#DCE5E3] rounded-3xl bg-white px-5 py-10 md:px-10 md:py-14">
         <h2 class="mt-4 text-3xl md:text-4xl tracking-[-0.03em] font-medium">We couldn't read this letter</h2>
-        <p class="max-w-[300px] text-[#5A716E]"><%= error %></p>
+        <p class="max-w-[300px] text-md text-[#5A716E] mt-4"><%= error %></p>
         <div class="mt-8 flex flex-col sm:flex-row gap-2">
           <a href="/letters/new" class="px-6 py-3 rounded-full bg-[#0B4F4A] text-white font-medium hover:bg-[#0D5F59]">Try again</a>
           <a href="/dashboard" class="px-6 py-3 rounded-full bg-white border border-[#0F766E] text-[#0F766E] font-medium">Back to my letters</a>

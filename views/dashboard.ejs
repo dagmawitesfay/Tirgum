@@ -21,7 +21,7 @@ const formatDate = (date) => new Date(date).toLocaleDateString("en-US", {
     Math.ceil((new Date(date) - new Date()) / (1000 * 60 * 60 * 24));
 %>
 <body class="bg-[#f7faf9] text-[#0B4F4A]">
-    <header class="flex items-center justify-around gap-5 p-2.5 bg-white border-b border-[#e6e6e6]">
+    <header class="flex items-center justify-between md:justify-around gap-3 md:gap-5 px-4 py-2.5 md:p-2.5 bg-white border-b border-[#e6e6e6]">
     <a href="/">
       <img src="/images/tirgum-logo.svg" alt="Tirgum" class="h-11 w-auto">
     </a>
@@ -33,12 +33,12 @@ const formatDate = (date) => new Date(date).toLocaleDateString("en-US", {
         </nav> 
     </header>
 
-    <main class="max-w-5xl mx-auto p-10">
+    <main class="max-w-5xl mx-auto p-5 md:p-10">
         <!-- No letter / Empty State -->
         <% if (letters.length === 0) { %>
         <h1 class="text-[22px] md:text-4xl leading-tight tracking-[-0.03em] text-[#0B4F4A] font-medium">Welcome</h1>
 
-        <section class="mt-8 border border-[#DCE5E3] rounded-3xl bg-white px-10 py-14">
+        <section class="mt-8 border border-[#DCE5E3] rounded-3xl bg-white px-5 py-10 md:px-10 md:py-14">
             <div class="flex flex-col items-center text-center">
                 <img src="/images/empty-letter.png" alt="empty state letter" class="w-[200px] h-auto">
                 <p class="mt-10 max-w-xs text-[#5f7370]">Upload your first letter and we'll explain it in your language.</p>
@@ -49,7 +49,7 @@ const formatDate = (date) => new Date(date).toLocaleDateString("en-US", {
         <!-- How it works section -->
         <section class="mt-10">
             <h3 class="mb-3 text-xs tracking-widest uppercase text-[#0F766E]">How it works</h3>
-            <div class="flex gap-5">
+            <div class="flex flex-col md:flex-row gap-5">
                 <div class="flex-1 p-4 border border-[#DCE5E3] bg-white rounded-2xl">
                     <div class="flex items-center gap-3">
                         <div class="shrink-0 flex items-center justify-center bg-[#E6F2F0] rounded-full w-[48px] h-[48px]">
@@ -99,13 +99,13 @@ const formatDate = (date) => new Date(date).toLocaleDateString("en-US", {
         %>
 
         <!-- Welcome Section -->
-        <section class="flex justify-between items-center gap-5">
+        <section class="flex flex-col md:flex-row md:justify-between md:items-center gap-5">
             <div>
                 <h1 class="text-[28px] md:text-5xl leading-tight tracking-[-0.03em] text-[#0B4F4A] font-medium">Welcome Afternoon, <em class="font-['Instrument_Serif',Georgia,serif] italic font-normal"> Dagi</em></h1>
                 <p class="mt-2 text-[#5f7370]">You have <%= urgentCount %> urgent letter</p>
             </div>
 
-            <a href="/upload-page" class="inline-block shrink-0 px-6 py-3 rounded-full bg-[#F2A541] text-[#0B4F4A] font-medium">Upload a letter</a>
+            <a href="/upload-page" class="inline-block self-start md:self-auto shrink-0 px-6 py-3 rounded-full bg-[#F2A541] text-[#0B4F4A] font-medium">Upload a letter</a>
         </section>
 
         <!-- Coming Up Section -->
