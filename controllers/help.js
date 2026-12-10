@@ -40,8 +40,6 @@ module.exports = {
    getDetailOrganization : async (req,res)=>{
           try{
               if (!mongoose.isValidObjectId(req.params.id)) return res.sendStatus(404)
-
-        
               const helpDetail = await Help.findById(req.params.id).lean()
 
               if (!helpDetail) return res.sendStatus(404)

@@ -30,7 +30,8 @@ const LetterSchema = new mongoose.Schema({
   },
 
   deadline: {
-    type : Date, default : null , // either real date or no deadline
+    type : Date,
+     default : null , // either real date or no deadline
   },
   deadlineNote: {
     type: String,
